@@ -174,6 +174,10 @@ function scanTextFiles(dir) {
   }
 }
 scanTextFiles(distDir);
+for (const [srcName, relDest] of [["icon-192.png", "icons/icon-192.png"], ["icon-512.png", "icons/icon-512.png"], ["logo.png", "assets/logo.png"]]) {
+  const srcFile = path.join(distDir, srcName), destFile = path.join(distDir, relDest);
+  if (fs.existsSync(srcFile) && !fs.existsSync(destFile)) { fs.mkdirSync(path.dirname(destFile), { recursive: true }); fs.copyFileSync(srcFile, destFile); }
+}
 
 // Verify all required PWA & SPA files are present inside web/dist/.
 const requiredFiles = [
