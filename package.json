@@ -1,0 +1,11 @@
+{
+  "name": "royalrush-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ROYALRUSH mobile-first Black & Gold tournament Web App / PWA backed by Supabase HTTPS/PostgREST.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes serve dist -s -l 4173"
+  }
+}

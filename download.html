@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ROYALRUSH" />
+  <meta name="description" content="Launch or install the ROYALRUSH Web App directly from your browser." />
+  <title>ROYALRUSH — Web App &amp; Install</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="auth-wrap">
+      <div class="auth-hero">
+        <img src="/assets/logo.png" alt="ROYALRUSH official crest" />
+        <h1 class="splash-title" style="font-size:28px">ROYALRUSH</h1>
+        <p class="muted" style="margin:0;letter-spacing:0.16em">DIRECT WEB APP &bull; PWA INSTALL</p>
+      </div>
+
+      <div class="card card-elevated stack">
+        <div class="row">
+          <strong>Play Instantly on Mobile or Desktop</strong>
+          <span class="pill">DIRECT PWA</span>
+        </div>
+        <p class="sec" style="margin:0">
+          Launch the live ROYALRUSH Web App directly from this build or install it to your Android home screen as a standalone app right from your browser.
+        </p>
+        <a class="btn-gold" href="/" style="text-decoration:none">OPEN ROYALRUSH WEB APP</a>
+        <button id="dl-install-btn" class="btn-outline" type="button" style="width:100%" hidden>INSTALL TO HOME SCREEN</button>
+        <div id="dl-status" class="alert alert-info">
+          On Android Chrome/Edge: tap menu (&#8942;) &rarr; <strong>Install app</strong> / <strong>Add to Home screen</strong>. On iPhone Safari: Share &rarr; <strong>Add to Home Screen</strong>.
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row">
+          <strong>Build Highlights</strong>
+          <span class="pill pill-success">READY</span>
+        </div>
+        <div class="list-row"><span class="sec">Theme</span><strong>Luxury Black &amp; Gold</strong></div>
+        <div class="list-row"><span class="sec">Starting Balance</span><strong>0 Coins (Promo Ready)</strong></div>
+        <div class="list-row"><span class="sec">Games</span><strong>Ludo, Carrom, Snakes, Free Fire</strong></div>
+        <div class="list-row"><span class="sec">Admin Security</span><strong>Verified Owner/Role Lock</strong></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("dl-install-btn");
+    const statusBox = document.getElementById("dl-status");
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.hidden = false;
+      statusBox.textContent = "Ready to install! Tap 'INSTALL TO HOME SCREEN' above to add ROYALRUSH directly.";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      statusBox.textContent = choice.outcome === "accepted"
+        ? "ROYALRUSH is being added to your home screen."
+        : "Install cancelled. You can launch the Web App anytime or use browser menu -> Install app.";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBtn.hidden = true;
+      statusBox.className = "alert alert-success";
+      statusBox.textContent = "ROYALRUSH installed! Open it directly from your home screen.";
+    });
+  </script>
+</body>
+</html>

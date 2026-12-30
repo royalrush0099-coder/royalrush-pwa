@@ -1,0 +1,26 @@
+{
+  "name": "ROYALRUSH",
+  "short_name": "ROYALRUSH",
+  "description": "Luxury Black & Gold tournament gaming platform for Ludo, Carrom, Snakes & Ladders, and Free Fire.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
