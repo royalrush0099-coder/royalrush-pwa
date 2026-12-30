@@ -54,10 +54,12 @@ function copyRecursive(src, dest) {
     fs.copyFileSync(src, dest);
   }
 }
-
-for (const item of ["index.html", "download.html", "styles.css", "manifest.json", "assets", "icons", "src"]) {
-  copyRecursive(path.join(__dirname, item), path.join(distDir, item));
+const skip = new Set(["dist", "node_modules", ".git", ".github", "build.mjs", "package.json", "package-lock.json"]);
+for (const entry of fs.readdirSync(__dirname)) {
+  if (!skip.has(entry)) copyRecursive(path.join(__dirname, entry), path.join(distDir, entry));
 }
+
+
 
 // Stamp a unique build version into sw.js and version.json so replacing web/dist/ updates live clients immediately.
 const buildId = `royalrush-pwa-${Date.now()}`;
