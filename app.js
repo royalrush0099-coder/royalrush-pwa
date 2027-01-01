@@ -107,20 +107,21 @@ async function boot() {
         state.profile = profile;
       }
     }
-  } else if (stored) {
-    state.session = stored;
-    state.profile = {
-      id: stored.userId,
-      email: stored.email,
-      fullName: stored.fullName,
-      phone: stored.phone,
-      role: stored.role || "PLAYER",
-      isAdmin: Boolean(stored.isAdmin),
-      coins: DEFAULT_COINS,
-      isBanned: false,
-      withdrawFrozen: false
-    };
+  } else if (stored && !cfg.valid) {
+  state.session = stored;
+  state.profile = {
+    id: stored.userId,
+    email: stored.email,
+    fullName: stored.fullName,
+    phone: stored.phone,
+    role: stored.role || "PLAYER",
+    isAdmin: Boolean(stored.isAdmin),
+    coins: DEFAULT_COINS,
+    isBanned: false,
+    withdrawFrozen: false
+  };
   }
+  
 
   await minSplash;
   splashEl?.classList.add("hide");
